@@ -1,10 +1,10 @@
-# InfinitePx
+# LiberaPX
 
 <img src="readme_photos/infinitepx_sc4.png" height="300">
 
-InfinitePx is a clone of 500px, a website for photographers to showcase their portfolio to others.
+LiberaPX is a clone of 500px, a website for photographers to showcase their portfolio to others.
 
-[InfinitePx live](https://infinitepx.herokuapp.com/)
+A fork of [InfinitePX](https://github.com/Cris415/infinitePX) rebranded as **LiberaPX**.
 
 ## Features
 
@@ -40,9 +40,26 @@ InfinitePx is a clone of 500px, a website for photographers to showcase their po
 
 **Deployment**
 
-- Heroku to deliver InfinitePx
-- AWS to store uploaded photos
+> **Note:** This is a Ruby on Rails + PostgreSQL application. Vercel **does not support Rails apps** (no Ruby runtime, no PostgreSQL, no long-running server processes). The recommended deployment targets are:
+>
+> - **Render** (a `bin/render-build.sh` script is already included)
+> - **Railway**
+> - **Fly.io**
+> - **Heroku**
 
-## Tags Feature
+## Local Development
 
-<img src="readme_photos/infinitepx_tags.gif" height="300">
+```bash
+bundle install
+npm install
+rails db:setup
+rails server
+```
+
+In another terminal:
+
+```bash
+npm run webpack
+```
+
+Visit `http://localhost:3000`.

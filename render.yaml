@@ -1,0 +1,44 @@
+# Render Blueprint for LiberaPX
+# Docs: https://render.com/docs/blueprint-spec
+# After pushing this repo to GitHub, visit:
+#   https://render.com/deploy?repo=<your-github-url>
+# or import it from the Render dashboard.
+
+databases:
+  - name: liberapx-db
+    databaseName: liberapx
+    plan: free
+    ipAllowList: []
+
+services:
+  - type: web
+    name: liberapx
+    runtime: ruby
+    plan: free
+    envVars:
+      - key: RUBY_VERSION
+        value: 2.7.8
+      - key: NODE_VERSION
+        value: 16.17.1
+      - key: DATABASE_URL
+        fromDatabase:
+          name: liberapx-db
+          property: connectionString
+      - key: RAILS_ENV
+        value: production
+      - key: RACK_ENV
+        value: production
+      - key: RAILS_SERVE_STATIC_FILES
+        value: enabled
+      - key: RAILS_LOG_TO_STDOUT
+        value: enabled
+      - key: SECRET_KEY_BASE
+        generateValue: true
+      # Webpack/rails asset pipeline
+      - key: NODE_OPTIONS
+        value: "--openssl-legacy-provider"
+    buildCommand: ./bin/render-build.sh
+    startCommand: bundle exec puma -C config/puma.rb
+    initialDeployHook: bundle exec rails db:seed
+    healthCheckPath: /
+    autoDeploy: true

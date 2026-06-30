@@ -2,10 +2,21 @@
 # exit on error
 set -o errexit
 
+echo "==> Installing Ruby dependencies"
 bundle install
+
+echo "==> Installing Node dependencies"
 npm install
-npm run build
+
+echo "==> Building frontend bundle (webpack)"
+NODE_OPTIONS=--openssl-legacy-provider npm run build
+
+echo "==> Precompiling Rails assets"
 bundle exec rake assets:precompile
 bundle exec rake assets:clean
+
+echo "==> Running database migrations"
 bundle exec rake db:migrate
-rails db:seed #if needed, comment this line out whenever pushing to a working deployment to avoid db errors
+
+echo "==> Seeding database (best-effort)"
+bundle exec rails db:seed || echo "WARNING: seed failed, continuing"
