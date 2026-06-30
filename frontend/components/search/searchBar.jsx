@@ -25,7 +25,7 @@ function SearchBar(props) {
       <input
         type="text"
         name="search"
-        placeholder="Search LiberaPX"
+        placeholder="Search InfinityPX"
         onChange={handleChange}
         value={searchTerm}
       />

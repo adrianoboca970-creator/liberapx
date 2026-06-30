@@ -7,7 +7,7 @@ const Discover = () => {
       <div className="header">
         <h1>Discover</h1>
         <p>
-          Be one of the first to discover the photos just added to LiberaPX.
+          Be one of the first to discover the photos just added to InfinityPX.
         </p>
       </div>
 

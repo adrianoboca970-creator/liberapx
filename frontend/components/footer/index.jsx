@@ -12,7 +12,7 @@ const Footer = () => {
   return (
     <footer className="footer">
       <AnchorTag link="https://github.com/Cris415/infinitePX">
-        <span className="footer-logo">LiberaPX</span>
+        <span className="footer-logo">InfinityPX</span>
       </AnchorTag>
       <AnchorTag link="https://github.com/Cris415">
         <img src={window.github_logo} alt="github-img" />

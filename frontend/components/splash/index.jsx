@@ -16,7 +16,7 @@ const Splash = () => {
         <img src={window[`splash${splashImgIdx}`]} alt="hero-image" />
         <WaveSvg />
         <div className="splash-hero-copy">
-          <h1>Welcome to LiberaPX</h1>
+          <h1>Welcome to InfinityPX</h1>
           <p>
             Get inspired with incredible photos from diverse styles and genres
             around the world. We're not guided by fads—just great photography.
@@ -32,7 +32,7 @@ const Splash = () => {
       </div>
 
       <div className="features">
-        <h1>What makes LiberaPX Different</h1>
+        <h1>What makes InfinityPX Different</h1>
         <div className="feature-items">
           <div className="feature-item">
             <FontAwesomeIcon icon={faSeedling} />

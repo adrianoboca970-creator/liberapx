@@ -36,10 +36,10 @@ class SessionForm extends React.Component {
 
   renderHeader() {
     return this.props.formType === "login" ? (
-      <h1>Log in to LiberaPX</h1>
+      <h1>Log in to InfinityPX</h1>
     ) : (
       <div>
-        <h1>Join LiberaPX</h1>
+        <h1>Join InfinityPX</h1>
         <p>Discover, share incredible photos, and gain global exposure.</p>
       </div>
     );
